@@ -128,6 +128,7 @@ object S {
         if c != 0 then c else compare(y1, y2)
 
 }
+
 /**
   * Represents the mathematical value of one as a single instance and implements the behavior of the `S` trait.
   *
@@ -277,7 +278,7 @@ object Eml {
 
   def findExactTreesPar: (Int, ParSeq[(S, Eager)]) = {
     import Eml.constants
-    import com.phasmidsoftware.number.core.numerical.Divides.given
+    import com.phasmidsoftware.number.core.inner.Divides.given
 
     import scala.collection.parallel.CollectionConverters.*
 
@@ -352,7 +353,7 @@ object Eml {
 
   val ProgressReportInterval = 2_000
 
-  import com.phasmidsoftware.number.core.numerical.Divides.IntDivides
+  import com.phasmidsoftware.number.core.inner.Divides.IntDivides
 
   def reportProgress(partitionIndex: Int, index: Int, tree: S): Unit =
     if ProgressReportInterval |> index then
@@ -542,7 +543,7 @@ object Eml {
 
 @main def runA(): Unit = {
   import Eml.constants
-  import com.phasmidsoftware.number.core.numerical.Divides.given
+  import com.phasmidsoftware.number.core.inner.Divides.given
 
   val sample = One.expandN(5).toSeq.zipWithIndex
     .slice(408_000, 458_285)

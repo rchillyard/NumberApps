@@ -3,10 +3,10 @@
  */
 package com.phasmidsoftware.numberapps
 
-import com.phasmidsoftware.number.algebra.eager.Eager
 import com.phasmidsoftware.number.algebra.util.LatexRenderer.LatexRendererOps
 import com.phasmidsoftware.number.core.inner.Rational
 import com.phasmidsoftware.number.core.numerical.{InfiniteSeries, Number}
+import com.phasmidsoftware.number.core.numerical.Number.rationalToNumber
 import com.phasmidsoftware.number.expression.expr.Root.{phi, rootTwo}
 import com.phasmidsoftware.number.expression.expr.*
 
@@ -46,32 +46,33 @@ import scala.util.Success
   println("Hello, NumberApps!")
 
   /**
-   * This should output the following: List(0, 1, 𝛑, 𝜀, 𝛗, √2, ∞)
-   */
+    * This should output the following: List(0, 1, 𝛑, 𝜀, 𝛗, √2, ∞)
+    */
   val constants: Seq[String] = {
-    Seq(Zero, One, Pi, E, phi, rootTwo, I, Infinity) map (_.render)
+    Seq(Zero, One, Pi, E, phi, rootTwo, I, Infinity).map(_.render)
   }
   println(constants)
 
   /**
-   * This demonstrates Euler's identity.
-   * [[https://en.wikipedia.org/wiki/Euler%27s_identity]]
-   * THe output should be -1.
+    * This demonstrates Euler's identity.
+    * [[https://en.wikipedia.org/wiki/Euler%27s_identity]]
+    * THe output should be -1.
     */
   val negOne = E ∧ (I * Pi)
   println(negOne.render)
 
   /**
-   * This demonstrates the "Basel" problem, another famous problem solved first by Euler.
-   * [[https://en.wikipedia.org/wiki/Basel_problem]]
-   * After showing the first ten terms of the series, it should output the following: 3.140637100985938±0.030%
-   * NOTE that it converges slowly so it's probably not a good idea to reduce the tolerance much more.
-   */
-  val basel: InfiniteSeries[Number] = InfiniteSeries(LazyList.from(1).map(x => Rational(x).invert.square), 0.001)
-  val stringsBasel = basel.render(10)
-  println(stringsBasel)
-  val xy = basel.evaluateToTolerance(0.000001)
-  xy match {
+    * This demonstrates the "Basel" problem, another famous problem solved first by Euler.
+    * [[https://en.wikipedia.org/wiki/Basel_problem]]
+    * After showing the first ten terms of the series, it should output the following: 3.140637100985938±0.030%
+    * NOTE that it converges slowly so it's probably not a good idea to reduce the tolerance much more.
+    */
+  import com.phasmidsoftware.number.core.numerical.Convergence.PSeries
+
+  val basel: InfiniteSeries[Number] =
+    InfiniteSeries(LazyList.from(1).map(x => Rational(x).invert.square), PSeries(2))
+  println(basel.render(10))
+  basel.evaluateToTolerance(1E-6) match {
     case Success(x) =>
       val pi = (6 * x).sqrt
       val piString = pi.render
@@ -79,14 +80,14 @@ import scala.util.Success
   }
 
   /**
-   * The following should print i½𝛑
-   */
+    * The following should print i½𝛑
+    */
   val x = I.ln
   println(x.render)
 
   /**
-   * This should first print "ln(2)" followed by "2"
-   */
+    * This should first print "ln(2)" followed by "2"
+    */
   val y = L2
   println(y.render)
   val z: Transcendental = y.function(Exp)
