@@ -51,7 +51,6 @@ import scala.util.{Success, Failure}
     * This demonstrates the "Basel" problem, another famous problem solved first by Euler.
     * [[https://en.wikipedia.org/wiki/Basel_problem]]
     * After showing the first ten terms of the series, it should output the following: 3.140637100985938±0.03%
-    * NOTE that it converges slowly so it's probably not a good idea to reduce the tolerance much more.
     */
   baselProblem(true) match {
     case Success(pi) => println(pi.render)
@@ -60,7 +59,6 @@ import scala.util.{Success, Failure}
 
   /**
     * The following computes ln(i), which should print as ½i𝛑.
-    * It currently prints as {* i 𝛑 ½} (see the pending test in NumberAppsSpec).
     */
   val x = I.ln
   println(x.render)
@@ -98,6 +96,19 @@ def getExpressions = {
   (expr0, expr1, expr2, expr3, expr4, expr5, expr6, expr7, expr8)
 }
 
+/**
+  * Approximates Pi using the Basel problem identity, where the sum of the reciprocal squares
+  * is equal to Pi squared divided by 6.
+  *
+  * The method constructs the infinite p-series with exponent 2, evaluates it to a fixed
+  * tolerance, multiplies the resulting sum by 6, and returns its square root as an
+  * approximation of Pi.
+  *
+  * NOTE that it converges slowly so it's probably not a good idea to reduce the tolerance much more.
+  *
+  * @param printSeries true to print a rendered preview of the first terms of the series; false otherwise
+  * @return the evaluated approximation of Pi, or a failure if the series evaluation cannot be completed
+  */
 def baselProblem(printSeries: Boolean = false) = {
   import com.phasmidsoftware.number.core.numerical.Convergence.PSeries
 

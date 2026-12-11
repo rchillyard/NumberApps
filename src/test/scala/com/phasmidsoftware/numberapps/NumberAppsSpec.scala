@@ -85,9 +85,7 @@ class NumberAppsSpec extends AnyFlatSpec with Matchers {
     negOne.render shouldBe "-1"
     negOne.materialize shouldBe WholeNumber(-1)
   }
-  // Currently renders as "{* i 𝛑 ½}". Reported as pending until the rendering is fixed,
-  // after which pendingUntilFixed fails, as a reminder to remove it.
-  it should "compute ln(i)" in pendingUntilFixed {
+  it should "compute ln(i)" in {
     I.ln.render shouldBe "½i𝛑"
   }
   it should "evaluate exp(ln(2)) as 2" in {
