@@ -11,7 +11,7 @@ scalacOptions ++= Seq("-encoding", "UTF-8", "-unchecked", "-deprecation", "-Ywar
 
 Test / unmanagedSourceDirectories += baseDirectory.value / "src" / "it" / "scala"
 
-val numberVersion = "1.13.3"
+val numberVersion = "1.13.4"
 val visitorVersion = "1.10.0"
 val zioVersion = "2.1.27"
 val scalaTestVersion = "3.2.20"
